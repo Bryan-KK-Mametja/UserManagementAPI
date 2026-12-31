@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:5000
+@token = replace-with-configured-shared-token
+@userId = 00000000-0000-0000-0000-000000000000
+
+### List users
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+
+### Get a user (replace userId with an ID returned by Create)
+GET {{baseUrl}}/api/users/{{userId}}
+Authorization: Bearer {{token}}
+
+### Create a user
+POST {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Alex",
+  "lastName": "Morgan",
+  "email": "alex.morgan@techhive.example",
+  "department": "IT"
+}
+
+### Replace a user's details (replace userId with an ID returned by Create)
+PUT {{baseUrl}}/api/users/{{userId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Alex",
+  "lastName": "Morgan",
+  "email": "alex.morgan@techhive.example",
+  "department": "Human Resources"
+}
+
+### Delete a user (replace userId with an ID returned by Create)
+DELETE {{baseUrl}}/api/users/{{userId}}
+Authorization: Bearer {{token}}
+
+### Example not-found response
+GET {{baseUrl}}/api/users/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
